@@ -10,12 +10,12 @@ class PostsController < ApplicationController
         Post.published
       end
   end
-
-  def show
-    @post_insight = @post.post_insight
-    redirect_to posts_path unless @post.published? || current_user.author?
-  end
   
+  def show
+    redirect_to posts_path unless @post.published? || current_user.author?
+    @post_insight = @post.post_insight
+  end
+
   def new
     @post = current_user.posts.new
   end

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  post: one
+  word_count: 1
+  read_time: 1
+  length: MyString
+  summary: MyText
+
+two:
+  post: two
+  word_count: 1
+  read_time: 1
+  length: MyString
+  summary: MyText

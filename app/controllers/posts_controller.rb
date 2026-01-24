@@ -18,10 +18,12 @@ class PostsController < ApplicationController
   def new
     @post = current_user.posts.new
   end
-
+  
   def create
     @post = current_user.posts.new(post_params)
+
     if @post.save
+      Ai::AnalyzePostJob.perform_later(@post.id)
       redirect_to @post, notice: "Post created successfully"
     else
       render :new, status: :unprocessable_entity

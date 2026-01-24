@@ -12,13 +12,14 @@ class PostsController < ApplicationController
   end
 
   def show
+    @post_insight = @post.post_insight
     redirect_to posts_path unless @post.published? || current_user.author?
   end
-
+  
   def new
     @post = current_user.posts.new
   end
-  
+
   def create
     @post = current_user.posts.new(post_params)
 

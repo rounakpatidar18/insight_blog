@@ -6,7 +6,8 @@ module Ai
       post = Post.find_by(id: post_id)
       return unless post
 
-      analysis = Ai::ContentAnalyzer.new(post.body).call
+      # analysis = Ai::ContentAnalyzer.new(post.body).call
+      analysis = Ai::Agent::Router.new(post.body).analyze
 
       PostInsight.create!(
         post: post,

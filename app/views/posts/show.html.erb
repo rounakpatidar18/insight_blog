@@ -1,0 +1,11 @@
+<h1><%= @post.title %></h1>
+
+<p class="text-muted">
+  Category: <%= @post.category.name %>
+</p>
+
+<p><%= simple_format(@post.body) %></p>
+
+<% if current_user.author? %>
+  <%= link_to "Edit", edit_post_path(@post), class: "btn btn-secondary" %>
+<% end %>

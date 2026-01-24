@@ -1,0 +1,12 @@
+<h1>Posts</h1>
+
+<% @posts.each do |post| %>
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5><%= link_to post.title, post %></h5>
+      <p class="text-muted">
+        <%= post.category.name %> • <%= post.status %>
+      </p>
+    </div>
+  </div>
+<% end %>

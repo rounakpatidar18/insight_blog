@@ -70,3 +70,7 @@ end
 gem "dotenv-rails"
 
 gem "devise"
+
+gem "sassc-rails"
+
+gem "bootstrap"

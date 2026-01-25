@@ -1,10 +1,10 @@
 # InsightBlog 🧠✍️
 
 InsightBlog is a production-ready Ruby on Rails application demonstrating
-clean architecture, role-based access, background processing, and a
+clean architecture, role-based access control, background processing, and a
 hybrid AI system (pure Ruby + optional external AI).
 
-Built as an interview-ready senior Rails project.
+Built as an interview-ready **senior-level Rails project**.
 
 ---
 
@@ -16,7 +16,7 @@ Built as an interview-ready senior Rails project.
 - Devise (authentication)
 - Bootstrap 5 (SCSS, Sprockets)
 - ActiveJob
-- Hybrid AI (Ruby + External API)
+- Hybrid AI (Ruby + optional external API)
 - Git (clean commit history)
 
 ---
@@ -25,75 +25,99 @@ Built as an interview-ready senior Rails project.
 
 - Devise-based authentication
 - Roles:
-  - **author** → full CRUD
-  - **reader** → read-only
-- Root behavior:
-  - `/` → login (guest)
-  - `/posts` → after login
+  - **Author** → full CRUD access
+  - **Reader** → read-only access
+
+**Root behavior**
+- `/` → login page (guest)
+- `/posts` → post index after login
 
 ---
 
 ## 📝 Core Features
 
 ### Posts
-- title, body, status (draft/published)
-- belongs to category & user
-- only published posts visible to readers
+- Title, body, status (`draft` / `published`)
+- Belongs to a category and a user
+- Only published posts are visible to readers
 
 ### Categories
-- author-managed
-- assignable to posts
+- Managed by authors
+- Assignable to posts
 
 ---
 
 ## 🤖 AI System (Hybrid)
 
+InsightBlog uses a **hybrid AI architecture** that guarantees reliability
+while allowing optional enhancements.
+
 ### Ruby AI (Default)
 - Word count
-- Read time (200 WPM)
+- Estimated read time (200 WPM)
 - Length classification
 - Extractive summary
-- Deterministic, no API
+- Fully deterministic
+- No external dependencies
 
 ### External AI (Optional)
-- Free Hugging Face inference API
-- Better summaries
-- ENV-controlled
-- Automatic fallback to Ruby AI
+- Uses the free Hugging Face inference API
+- Generates higher-quality summaries and suggestions
+- Controlled via environment variables
+- Automatic fallback to Ruby AI on failure
 
 ### AI Architecture
+
 Ai::Agent::Router
 ├── ExternalAgent (optional)
-└── Ruby AI (always available)
+└── RubyAgent (always available)
 
-yaml
-Copy code
+
+External AI is treated as an **enhancement**, never a dependency.
+
+---
+
+## ✍️ AI Writing Assistant (Title → Description)
+
+InsightBlog includes an AI-powered writing assistant to help authors
+quickly draft post descriptions.
+
+**How it works**
+1. Author enters a post title
+2. Clicks **Generate Description**
+3. AI suggests a structured, 3-paragraph description
+4. Author reviews, edits, and manually pastes it into the post body
+5. No automatic saving or overwriting occurs
+
+This feature is intentionally **assistive, not automated**, ensuring
+authors retain full editorial control.
 
 ---
 
 ## ⚙️ Background Processing
 
-- AI analysis runs via ActiveJob
-- Explicitly triggered from controller
+- AI analysis runs via `ActiveJob`
+- Explicitly triggered from controllers
 - No model callbacks
-- Results persisted to `PostInsight`
+- Results persisted to the `PostInsight` model
+
+This design keeps business logic explicit and predictable.
 
 ---
 
 ## 🎨 UI
 
 - Bootstrap 5 (SCSS)
-- Responsive navbar
-- Role-based navigation
+- Responsive navigation
+- Role-based menus
 - Clean CRUD views
-- Flash messages
+- Flash messaging
 
 ---
 
 ## 🛠️ Setup Instructions
 
-### 1. Clone & Install
+### 1. Clone the Repository
 ```bash
-git clone <repo>
+git clone <your-repo-url>
 cd insight_blog
-bundle install

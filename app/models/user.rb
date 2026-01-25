@@ -5,7 +5,7 @@ class User < ApplicationRecord
          :rememberable,
          :validatable
 
-  enum :role,{ reader: 0, author: 1 }
+  enum :role, { reader: 0, author: 1 }
 
   has_many :posts, dependent: :destroy
 

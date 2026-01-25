@@ -14,6 +14,6 @@ Rails.application.routes.draw do
       post :generate_description, to: "posts/ai_descriptions#create"
     end
   end
-  
+
   resources :categories, except: :show
 end

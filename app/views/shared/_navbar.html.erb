@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark bg-gradient">
   <div class="container">
     <%= link_to "InsightBlog", posts_path, class: "navbar-brand" %>
 
@@ -12,7 +12,7 @@
           <%= link_to "Posts", posts_path, class: "nav-link" %>
         </li>
 
-        <% if current_user.author? %>
+        <% if current_user&.author? %>
           <li class="nav-item">
             <%= link_to "New Post", new_post_path, class: "nav-link" %>
           </li>
@@ -24,7 +24,7 @@
 
       <ul class="navbar-nav">
         <li class="nav-item">
-          <%= link_to "Logout", destroy_user_session_path,
+          <%= button_to "Logout", destroy_user_session_path,
                 method: :delete,
                 class: "nav-link" %>
         </li>

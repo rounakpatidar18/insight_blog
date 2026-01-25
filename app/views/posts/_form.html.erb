@@ -1,7 +1,25 @@
-<%= form_with model: post do |f| %>
+<%= form_with model: post, local: true do |f| %>
   <div class="mb-3">
     <%= f.label :title %>
     <%= f.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      id="generate-description-btn">
+      Generate Description from Title
+    </button>
+  </div>
+
+  <div class="mb-3" id="ai-description-box" style="display: none;">
+    <%= label_tag :ai_description, "AI Suggested Description" %>
+    <%= text_area_tag :ai_description, nil, class: "form-control", rows: 4, readonly: true, id: "ai-description-output" %>
+
+    <small class="text-muted">
+      Copy and paste this into the description field if you like it.
+    </small>
   </div>
 
   <div class="mb-3">
@@ -11,13 +29,13 @@
 
   <div class="mb-3">
     <%= f.label :category %>
-    <%= f.collection_select :category_id, Category.all, :id, :name, {}, class: "form-control" %>
+    <%= f.collection_select :category_id, Category.all, :id, :name, { prompt: "Select Category" }, class: "form-control" %>
   </div>
 
   <div class="mb-3">
     <%= f.label :status %>
-    <%= f.select :status, Post.statuses.keys, {}, class: "form-control" %>
+    <%= f.select :status, Post.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "form-control" %>
   </div>
 
-  <%= f.submit class: "btn btn-primary" %>
+  <%= f.submit "Save Post", class: "btn btn-primary" %>
 <% end %>

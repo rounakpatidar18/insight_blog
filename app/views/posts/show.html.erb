@@ -13,7 +13,7 @@
 <% if @post_insight.present? %>
   <ul class="list-group mb-3">
     <li class="list-group-item">
-      <strong>Summary:</strong>
+      <strong>Summary</strong>
       <p class="mt-2"><%= @post_insight.summary %></p>
     </li>
 
@@ -39,5 +39,5 @@
 <% end %>
 
 <% if current_user.author? %>
-  <%= link_to "Edit", edit_post_path(@post), class: "btn btn-secondary" %>
+  <%= link_to "Edit Post", edit_post_path(@post), class: "btn btn-secondary" %>
 <% end %>

@@ -20,13 +20,10 @@ module Ai
       def external_enabled?
         Rails.configuration.ai_external_enabled
       end
-
       def external_analysis
-        external = ExternalAgent.new
-        result = external.analyze(@text)
-
-        ruby = Ai::ContentAnalyzer.new(@text).call
-        ruby.merge(summary: result[:summary])
+        metrics = Ai::ContentAnalyzer.new(@text).call.except(:summary) # remove old summary
+        result  = ExternalAgent.new.analyze(@text)                     # get online summary
+        metrics.merge(summary: result[:summary])
       end
 
       def ruby_analysis
